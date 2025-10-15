@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Movie Poster</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: white;
+        padding: 40px;
+        text-align: center;
+      }
+      .return-link {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: #6200ee;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+      }
+      .return-link:hover {
+        background-color: #3700b3;
+      }
+      form {
+        max-width: 400px;
+        margin: 40px auto;
+        background-color: #1e1e1e;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        text-align: left;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #ccc;
+      }
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background-color: #121212;
+        color: #fff;
+        cursor: pointer;
+      }
+      input[type="file"]::file-selector-button {
+        background-color: #333;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      input[type="file"]::file-selector-button:hover {
+        background-color: #555;
+      }
+      input[type="submit"] {
+        display: block;
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px;
+        background-color: #6200ee;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+      }
+      input[type="submit"]:hover {
+        background-color: #3700b3;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/index.html" class="return-link">← Return to Home</a>
+    <h1>Add a New Movie Poster</h1>
+    <form action="/movies/create" method="POST" enctype="multipart/form-data">
+      <label for="poster">Select Poster Image:</label>
+      <input type="file" id="poster" name="poster" accept="image/*" />
+      <input type="submit" value="Upload Poster" />
+    </form>
+  </body>
+</html>

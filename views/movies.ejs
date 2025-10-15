@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+      .return-link {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: #6200ee;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+      }
+      .return-link:hover {
+        background-color: #3700b3;
+      }
+      .ImageGallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+      }
+      .Image {
+        flex: 1 1 300px;
+        max-width: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .Image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+      .Image:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <a href="/index.html" class="return-link">← Return to Home</a>
+    </div>
+
+    <div class="ImageGallery">
+      <% movies.forEach(movie => { %>
+      <div class="Image">
+        <img src="<%= movie.image %>" alt="<%= movie.title %>" />
+      </div>
+      <% }) %>
+    </div>
+  </body>
+</html>
